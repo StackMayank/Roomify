@@ -1,9 +1,26 @@
 import { Box } from "lucide-react"
+import Button from "./Button";
+import { useOutletContext } from "react-router";
 
 const Navbar = () => {
 
-    const handleAuthClick = () => {
-        
+    const { isSignedIn , userName  , signIn , signOut } = useOutletContext<AuthContext>();
+
+    const  handleAuthClick = async () => {
+        if(isSignedIn){
+            try{
+                 await signOut();
+            } catch (error) {
+                console.error("Error signing out:", error);
+            }  
+            return ;
+        }
+
+        try{
+            await signIn();
+        } catch (error) {
+            console.error("Error signing in:", error);
+        }
     }
 
   return (
@@ -28,17 +45,25 @@ const Navbar = () => {
             </div>
 
             <div className="actions">
-                <button 
-                onClick={handleAuthClick}className="login">
-                    Log in
-                </button>
+            {isSignedIn ? (
+                <>
+                <span 
+                className="greeting">{userName ? `Hi ${userName}` : 'Signed in'}
+                </span>
 
-                <a 
-                href="#upload" 
-                className="cta"
-                >
-                    Get Started
-                </a>
+                <Button size="sm" className="btn" onClick={handleAuthClick}>
+                    Log out
+                </Button>
+                </>
+            ) : (
+                <>
+                <Button onClick={handleAuthClick} size="sm" variant="ghost" >
+                    Log in
+                </Button>
+                <a href="#upload" className="cta">Get Started</a>
+                </>
+            )}
+
             </div>
         </nav>
     </header>
