@@ -13,6 +13,7 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
+
 export default function Home() {
 
   const navigate = useNavigate();
@@ -108,7 +109,6 @@ export default function Home() {
                         <ArrowRight size={18}/>
                       </div>
                     </div>
-
               </div>
             </div>            
         </div>
