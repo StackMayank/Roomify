@@ -197,6 +197,10 @@
         .dropzone {
             @apply relative h-48 rounded-xl border-2 border-dashed transition-all duration-300 flex flex-col items-center justify-center cursor-pointer bg-zinc-50 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-100;
 
+            &.is-disabled {
+                @apply opacity-70 cursor-not-allowed hover:border-zinc-200 hover:bg-zinc-50;
+            }
+
             &.is-dragging {
                 @apply border-primary bg-orange-50;
 
